@@ -7,11 +7,12 @@
 # install system updates and isntall python3-pip package using apt. '-yq' flags are 
 # used to suppress any interactive prompts - we won't be able to confirm operation 
 # when running the script as VM extention.  
-apt-get update -yq
-DEBIAN_FRONTEND=noninteractive apt-get install python3-pip -yq
+apt-get -o DPkg::Lock::Timeout=120 update -yq
+DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=120 install python3-pip -yq
 
 # Create a directory for the app and download the files. 
 mkdir -p /app 
+rm -rf azure_task_12_deploy_app_with_vm_extention
 git clone https://github.com/b1mb4/azure_task_12_deploy_app_with_vm_extention.git
 cp -r azure_task_12_deploy_app_with_vm_extention/app/* /app
 chmod +x /app/start.sh
